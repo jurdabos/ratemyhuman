@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `src/ratemyhuman/cli.py`, `tests/test_cli_clean.py`, `uv.lock`: mounts acidbase's shared `clean` command beside `bump` and `push`. It removes Python development caches: `__pycache__`, stray `*.pyc`, the pytest, Hypothesis, ruff and mypy caches, and coverage output. It never removes anything Git tracks, and leaves virtual environments, `node_modules`, nested repositories and every other ignored file alone. `--dry-run` lists the caches with their sizes first. `uv.lock` moves acidbase to the release that ships it.
 ### Changed
+- `pyproject.toml`, `uv.lock`, `requirements.txt`: moves acidbase from its `v0.3.2` tag to `v0.3.3`.
+  Its shared command group joins each command's first help paragraph into one line before listing it, so a description wrapped in the source wraps at the terminal's edge, aligned under the description column, instead of breaking where the source line ended.
 - `pyproject.toml`, `uv.lock`: moves acidbase from its `v0.3.0` tag to `v0.3.2`.
   Its shared command group prints `--help` at the terminal's full width instead of Click's 80 columns, and subgroups declared with `@cli.group(...)` now share it, so no listing cuts a description at 45 characters.
 - `pyproject.toml`, `uv.lock`: pins acidbase to its release tag `v0.3.0` instead of the mirror's default branch.
